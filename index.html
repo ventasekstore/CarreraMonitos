@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gran Campeonato de Monitos - V2.1</title>
+    <title>Gran Campeonato de Monitos - V2.2</title>
     <style>
-        /* CONFIGURACIÓN BASE Y ESTILOS */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -35,7 +34,7 @@
             text-align: center;
         }
 
-        /* SCREEN 1: PANTALLA DE REGISTRO */
+        /* PANTALLA DE REGISTRO */
         .pantalla-registro {
             background: #1e272e;
             padding: 25px;
@@ -45,6 +44,7 @@
             max-width: 500px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.7);
             text-align: center;
+            display: block;
         }
 
         .pantalla-registro h2 {
@@ -92,9 +92,7 @@
             object-fit: contain;
         }
 
-        .opcion-auto:hover {
-            border-color: #f1c40f;
-        }
+        .opcion-auto:hover { border-color: #f1c40f; }
 
         .opcion-auto.seleccionado {
             border-color: #2ecc71;
@@ -103,7 +101,7 @@
             box-shadow: 0 0 12px #2ecc71;
         }
 
-        /* SCREEN 2: PANTALLA DE JUEGO (PISTA MAXIMIZADA) */
+        /* PANTALLA DE JUEGO (PISTA) */
         .pantalla-juego {
             display: none;
             width: 96vw;
@@ -131,9 +129,7 @@
             background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
         }
 
-        .carril:last-child {
-            border-bottom: none;
-        }
+        .carril:last-child { border-bottom: none; }
 
         .linea-meta {
             position: absolute;
@@ -141,13 +137,7 @@
             top: 0;
             bottom: 0;
             width: 15px;
-            background: repeating-linear-gradient(
-                0deg,
-                #fff,
-                #fff 15px,
-                #000 15px,
-                #000 30px
-            );
+            background: repeating-linear-gradient(0deg, #fff, #fff 15px, #000 15px, #000 30px);
             z-index: 1;
             box-shadow: 0 0 8px black;
         }
@@ -174,7 +164,6 @@
             border: 1px solid #00d2d3;
         }
 
-        /* BOTONES DE ACCIÓN */
         .controles {
             margin-top: 20px;
             display: flex;
@@ -197,7 +186,7 @@
         .btn-principal { background-color: #2ecc71; color: white; }
         .btn-peligro { background-color: #e74c3c; color: white; }
 
-        /* MODAL FINAL EMERGENTE */
+        /* MODAL */
         .modal {
             display: none;
             position: fixed;
@@ -257,23 +246,23 @@
             
             <div class="carril">
                 <img src="MONITA SENSUAL png.png" id="auto1" class="auto">
-                <span id="label1" class="info-panel">SENSUAL: 0 Km/h</span>
+                <span id="label1" class="info-panel">MONITA SENSUAL: 0 Km/h</span>
             </div>
             <div class="carril">
                 <img src="MONITO ESCOLAR png.png" id="auto2" class="auto">
-                <span id="label2" class="info-panel">ESCOLAR: 0 Km/h</span>
+                <span id="label2" class="info-panel">MONITO ESCOLAR: 0 Km/h</span>
             </div>
             <div class="carril">
                 <img src="MONITO INTELECTUAL png.png" id="auto3" class="auto">
-                <span id="label3" class="info-panel">INTELECTUAL: 0 Km/h</span>
+                <span id="label3" class="info-panel">MONITO INTELECTUAL: 0 Km/h</span>
             </div>
             <div class="carril">
                 <img src="MONITO OJÓN png.png" id="auto4" class="auto">
-                <span id="label4" class="info-panel">OJÓN: 0 Km/h</span>
+                <span id="label4" class="info-panel">MONITO OJÓN: 0 Km/h</span>
             </div>
             <div class="carril">
                 <img src="MONITO SOÑADOR png.png" id="auto5" class="auto">
-                <span id="label5" class="info-panel">SOÑADOR: 0 Km/h</span>
+                <span id="label5" class="info-panel">MONITO SOÑADOR: 0 Km/h</span>
             </div>
         </div>
 
@@ -297,17 +286,15 @@
         let juegoActivo = false;
         let autoSeleccionadoIndex = null;
         
-        // Carga del archivo de sonido
         const musicaJuego = new Audio('Donkey Kong.mp3');
         musicaJuego.loop = true;
 
-        // Estructura de base de datos con los nombres de tus nuevos archivos
         const autos = [
-            { id: "auto1", label: "label1", nombre: "MONITA SENSUAL", src: "MONITA SENSUAL png.png", posicion: 0 },
-            { id: "auto2", label: "label2", nombre: "MONITO ESCOLAR", src: "MONITO ESCOLAR png.png", posicion: 0 },
-            { id: "auto3", label: "label3", nombre: "MONITO INTELECTUAL", src: "MONITO INTELECTUAL png.png", posicion: 0 },
-            { id: "auto4", label: "label4", nombre: "MONITO OJÓN", src: "MONITO OJÓN png.png", posicion: 0 },
-            { id: "auto5", label: "label5", nombre: "MONITO SOÑADOR", src: "MONITO SOÑADOR png.png", posicion: 0 }
+            { id: "auto1", label: "label1", nombre: "MONITA SENSUAL", baseNombre: "MONITA SENSUAL", src: "MONITA SENSUAL png.png", posicion: 0 },
+            { id: "auto2", label: "label2", nombre: "MONITO ESCOLAR", baseNombre: "MONITO ESCOLAR", src: "MONITO ESCOLAR png.png", posicion: 0 },
+            { id: "auto3", label: "label3", nombre: "MONITO INTELECTUAL", baseNombre: "MONITO INTELECTUAL", src: "MONITO INTELECTUAL png.png", posicion: 0 },
+            { id: "auto4", label: "label4", nombre: "MONITO OJÓN", baseNombre: "MONITO OJÓN", src: "MONITO OJÓN png.png", posicion: 0 },
+            { id: "auto5", label: "label5", nombre: "MONITO SOÑADOR", baseNombre: "MONITO SOÑADOR", src: "MONITO SOÑADOR png.png", posicion: 0 }
         ];
 
         function seleccionarAuto(index) {
@@ -328,7 +315,6 @@
                 return;
             }
 
-            // Renombrar el monito elegido con el nombre del usuario
             autos[autoSeleccionadoIndex].nombre = nombre.toUpperCase() + " (TÚ)";
 
             document.getElementById('pantallaRegistro').style.display = 'none';
@@ -343,7 +329,7 @@
             if (juegoActivo) return;
             juegoActivo = true;
 
-            musicaJuego.play().catch(error => console.log("Audio en espera de interacción: " + error));
+            musicaJuego.play().catch(error => console.log("Audio en espera: " + error));
 
             loopCarrera = setInterval(() => {
                 autos.forEach(auto => {
@@ -355,7 +341,6 @@
 
                     document.getElementById(auto.label).innerText = auto.nombre + ": " + (velocidadAleatoria * 45) + " Km/h";
 
-                    // Condición de victoria adaptada al tamaño del sprite (85%)
                     if (auto.posicion >= 85 && juegoActivo) {
                         juegoActivo = false;
                         clearInterval(loopCarrera);
@@ -372,12 +357,25 @@
             musicaJuego.pause();
             musicaJuego.currentTime = 0;
             
+            // Reestablecer posiciones y nombres originales
             autos.forEach(auto => {
                 auto.posicion = 0;
+                auto.nombre = auto.baseNombre; 
                 document.getElementById(auto.id).style.left = "0%";
                 document.getElementById(auto.label).innerText = auto.nombre + ": 0 Km/h";
             });
+
+            // Limpiar campos de selección
+            autoSeleccionadoIndex = null;
+            document.getElementById('inputNombre').value = "";
+            const opciones = document.querySelectorAll('.opcion-auto');
+            opciones.forEach(op => op.classList.remove('seleccionado'));
+
             cerrarModal();
+
+            // Mudar vista al menú de inicio
+            document.getElementById('pantallaJuego').style.display = 'none';
+            document.getElementById('pantallaRegistro').style.display = 'block';
         }
 
         function mostrarGanador(objetoAuto) {
